@@ -1,3 +1,5 @@
+@AGENTS.md
+
 # dorama
 
 분기마다 새로 나오는 일본 드라마를 한곳에서 모아 보는 사이트. 주소는 `dorama.donuthink.com`이다.
@@ -32,7 +34,7 @@ PR을 올리기 전에 아래 순서로 검토한다. `docs/` 브랜치는 건�
 2. 사용자가 고른 것을 고친다.
 3. `comment-reviewer` 에이전트를 부르고 결과를 보여 준다.
 
-돌린 확인 명령과 결과를 말한다. 돌리지 않은 것은 돌리지 않았다고 말한다.
+PR을 올리기 전에 `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`, `npm run build`를 돌린다. 돌린 확인 명령과 결과를 말한다. 돌리지 않은 것은 돌리지 않았다고 말한다.
 
 ## 보안
 

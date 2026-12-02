@@ -28,7 +28,7 @@ const QUARTER = /^\d{4}-[1-4]$/;
 
 const DRAMA_ID = new RegExp(`^(${BROADCASTERS.join("|")})-[1-9]\\d*$`);
 
-const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
+export const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as const;
 
 const DRAMA_STATUSES = ["upcoming", "airing", "ended", "cancelled"] as const;
 
@@ -58,3 +58,7 @@ export const dramaSchema = z
   });
 
 export type Drama = z.infer<typeof dramaSchema>;
+
+export type Weekday = (typeof WEEKDAYS)[number];
+
+export type Slot = NonNullable<Drama["slot"]>;

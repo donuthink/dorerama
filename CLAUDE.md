@@ -44,6 +44,7 @@ PR을 올리기 전에 `npm run lint`, `npm run lint:fsd`, `npm run format:check
 superpowers 스킬과 이 문서가 다르면 이 문서를 따른다.
 
 - TDD는 `model`, `lib` 세그먼트의 판단에만 쓴다.
+- 설계 문서와 구현 계획은 `docs/superpowers/` 대신 `.devdocs/`에 둔다.
 - worktree를 만들지 않고 지금 폴더의 작업 브랜치에서 한다.
 - 커밋은 계획의 작업 단위가 아니라 `kocommit:commit`으로 한다.
 - 계획을 실행하는 동안 superpowers 리뷰는 써도 된다. PR을 올리기 전 리뷰는 「리뷰」 섹션의 순서를 따른다.

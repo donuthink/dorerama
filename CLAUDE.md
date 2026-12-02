@@ -7,8 +7,10 @@
 ## 구현
 
 - Next.js 정적 내보내기(`output: 'export'`)로 만든다. API 라우트와 Server Action을 쓰지 않는다.
-- 판단(정렬, 거르기, 링크 해석, 요일과 시간 계산)은 화면 컴포넌트에 두지 않고 모듈로 뺀다.
-- 테스트는 그 모듈의 판단에만 쓴다. 화면 컴포넌트는 테스트하지 않고, 린트가 잡는 것은 테스트에서 다시 단언하지 않는다.
+- 폴더는 FSD를 따른다. Next.js 라우팅은 루트 `app/`에 두고, 여기서는 `src/_pages`, `src/_app`을 다시 내보내기만 한다. FSD 계층은 `src/` 아래 `_app`, `_pages`, `widgets`, `features`, `entities`, `shared`이고 쓰는 계층만 만든다.
+- 판단(정렬, 거르기, 링크 해석, 요일과 시간 계산)은 `ui` 세그먼트에 두지 않고 `model`이나 `lib` 세그먼트에 둔다.
+- 슬라이스 밖에서는 그 슬라이스의 `index.ts`로만 가져온다. 구조는 `npm run lint:fsd`(Steiger)로 검사한다.
+- 테스트는 `model`, `lib` 세그먼트의 판단에만 쓴다. 화면 컴포넌트는 테스트하지 않고, 린트가 잡는 것은 테스트에서 다시 단언하지 않는다.
 - 방송국 페이지의 줄거리 문장과 포스터 이미지를 넣지 않는다. 공식 페이지로 링크한다.
 
 ## 데이터
@@ -34,7 +36,7 @@ PR을 올리기 전에 아래 순서로 검토한다. `docs/` 브랜치는 건�
 2. 사용자가 고른 것을 고친다.
 3. `comment-reviewer` 에이전트를 부르고 결과를 보여 준다.
 
-PR을 올리기 전에 `npm run lint`, `npm run format:check`, `npm run typecheck`, `npm test`, `npm run build`를 돌린다. 돌린 확인 명령과 결과를 말한다. 돌리지 않은 것은 돌리지 않았다고 말한다.
+PR을 올리기 전에 `npm run lint`, `npm run lint:fsd`, `npm run format:check`, `npm run typecheck`, `npm test`, `npm run build`를 돌린다. 돌린 확인 명령과 결과를 말한다. 돌리지 않은 것은 돌리지 않았다고 말한다.
 
 ## 보안
 

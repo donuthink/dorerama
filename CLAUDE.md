@@ -39,6 +39,16 @@ PR을 올리기 전에 아래 순서로 검토한다. `docs/` 브랜치는 건�
 
 PR을 올리기 전에 `npm run lint`, `npm run lint:fsd`, `npm run format:check`, `npm run typecheck`, `npm test`, `npm run build`를 돌린다. 돌린 확인 명령과 결과를 말한다. 돌리지 않은 것은 돌리지 않았다고 말한다.
 
+## superpowers
+
+superpowers 스킬과 이 문서가 다르면 이 문서를 따른다.
+
+- TDD는 `model`, `lib` 세그먼트의 판단에만 쓴다.
+- worktree를 만들지 않고 지금 폴더의 작업 브랜치에서 한다.
+- 커밋은 계획의 작업 단위가 아니라 `kocommit:commit`으로 한다.
+- 계획을 실행하는 동안 superpowers 리뷰는 써도 된다. PR을 올리기 전 리뷰는 「리뷰」 섹션의 순서를 따른다.
+- 작업을 마칠 때 머지하거나 브랜치를 지우지 않는다. PR까지만 한다.
+
 ## 보안
 
 - `.env*` 파일을 읽거나 출력하지 않는다.

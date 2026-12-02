@@ -1,0 +1,11 @@
+{
+  "id": "cx-1",
+  "broadcaster": "cx",
+  "title": { "ja": "深夜の架空ドラマ", "ko": null },
+  "quarters": ["2027-1", "2027-2"],
+  "status": "upcoming",
+  "firstAirDate": "2027-01-13",
+  "slot": { "day": "wed", "time": "25:30" },
+  "officialUrl": null,
+  "cast": []
+}

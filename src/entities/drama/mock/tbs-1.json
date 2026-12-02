@@ -1,0 +1,11 @@
+{
+  "id": "tbs-1",
+  "broadcaster": "tbs",
+  "title": { "ja": "架空の日曜劇場", "ko": "가상의 일요극장" },
+  "quarters": ["2027-1"],
+  "status": "airing",
+  "firstAirDate": "2027-01-10",
+  "slot": { "day": "sun", "time": "21:00" },
+  "officialUrl": "https://example.com/tbs-1",
+  "cast": ["山田 一郎", "佐藤 花子"]
+}

@@ -2,7 +2,7 @@
 
 # dorama
 
-분기마다 새로 나오는 일본 드라마를 한곳에서 모아 보는 사이트. 주소는 `dorama.donuthink.com`이다.
+분기마다 새로 나오는 일본 드라마를 한곳에서 모아 보는 사이트. 서비스 이름은 `dorerama`(소문자, 한글 표기 없음)이고 주소는 `dorerama.donuthink.com`이다.
 
 ## 구현
 

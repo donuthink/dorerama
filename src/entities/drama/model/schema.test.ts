@@ -32,4 +32,24 @@ describe("dramaSchema", () => {
       expect(parse({ id }).success).toBe(false);
     });
   });
+
+  describe("OTT", () => {
+    const netflix = { service: "netflix", url: "https://example.com/netflix" };
+
+    function failedPaths(ott: unknown) {
+      return parse({ ott }).error?.issues.map((issue) => issue.path.join("."));
+    }
+
+    it("서로 다른 서비스 목록은 통과한다", () => {
+      expect(parse({}).success).toBe(true);
+    });
+
+    it("빈 배열은 null과 뜻이 겹쳐서 실패한다", () => {
+      expect(failedPaths([])).toEqual(["ott"]);
+    });
+
+    it("같은 서비스가 두 번 나오면 실패한다", () => {
+      expect(failedPaths([netflix, netflix])).toEqual(["ott"]);
+    });
+  });
 });

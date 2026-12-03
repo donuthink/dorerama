@@ -32,6 +32,19 @@ export const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as con
 
 const DRAMA_STATUSES = ["upcoming", "airing", "ended", "cancelled"] as const;
 
+const OTT_SERVICES = ["netflix", "disney", "tving", "wavve", "watcha", "coupang", "prime"] as const;
+
+const httpsUrl = z.url({ protocol: /^https$/ });
+
+// 「국내 공개 없음」은 확인하기 어려워서 모르는 것과 함께 null로 둔다.
+const ottSchema = z
+  .array(z.strictObject({ service: z.enum(OTT_SERVICES), url: httpsUrl }))
+  .min(1)
+  .refine((list) => new Set(list.map((o) => o.service)).size === list.length, {
+    message: "같은 OTT 서비스가 두 번 나온다",
+  })
+  .nullable();
+
 export const dramaSchema = z
   .strictObject({
     id: z.string().regex(DRAMA_ID),
@@ -49,8 +62,10 @@ export const dramaSchema = z
         time: z.string().regex(BROADCAST_TIME),
       })
       .nullable(),
-    officialUrl: z.url({ protocol: /^https$/ }).nullable(),
+    officialUrl: httpsUrl.nullable(),
     cast: z.array(z.string().min(1)),
+    logline: z.string().min(1).nullable(),
+    ott: ottSchema,
   })
   .refine((drama) => drama.id.startsWith(`${drama.broadcaster}-`), {
     message: "id의 방송국 약자가 broadcaster와 다르다",

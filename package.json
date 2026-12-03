@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/copy-fonts.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/copy-fonts.mjs",
     "build": "next build",
     "lint": "eslint",
     "format": "prettier --write .",
@@ -14,6 +16,7 @@
     "lint:fsd": "steiger ./src"
   },
   "dependencies": {
+    "@heroicons/react": "2.2.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
@@ -31,6 +34,8 @@
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "lefthook": "^2.2.4",
+    "pretendard": "1.3.9",
+    "pretendard-jp": "1.3.9",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "steiger": "^0.6.0",

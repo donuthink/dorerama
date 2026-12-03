@@ -5,9 +5,9 @@
   "quarters": ["2027-1"],
   "status": "airing",
   "firstAirDate": "2027-01-10",
-  "slot": { "day": "sun", "time": "21:00" },
+  "slot": { "days": ["sun"], "time": "21:00" },
   "officialUrl": "https://example.com/tbs-1",
-  "cast": ["山田 一郎", "佐藤 花子"],
+  "cast": ["야마다 이치로", "사토 하나코"],
   "logline": "가상의 일요극장에서 벌어지는 가짜 이야기",
   "ott": [
     { "service": "netflix", "url": "https://example.com/netflix/tbs-1" },

@@ -1,1 +1,202 @@
 @import "tailwindcss";
+
+/* 값은 DESIGN.md가 기준이다. 기본은 어두운 테마이고, 밝은 테마는 아래에서 값만 바꾼다. */
+@theme {
+  --color-*: initial;
+  --color-bg: #0e0e0f;
+  --color-fg: #f2f2ef;
+  --color-fg-sub: #9a9a97;
+  --color-line: #4a4a4a;
+  --color-placeholder: #6f6f6c;
+  --color-hover: #1c1c1e;
+  --color-line-hover: #7a7a78;
+  --color-fg-hover: #ffffff;
+
+  --text-*: initial;
+  --text-display-lg: 68px;
+  --text-display-md: 56px;
+  --text-display-sm: 44px;
+  --text-title: 25px;
+  --text-body: 16px;
+  --text-small: 14px;
+  --text-caption: 13px;
+
+  --font-sans:
+    "Pretendard", "Pretendard JP", "Apple SD Gothic Neo", "Hiragino Sans", "Malgun Gothic",
+    "Yu Gothic", "Noto Sans CJK KR", sans-serif;
+  --font-ja: "Pretendard JP", "Pretendard", "Hiragino Sans", "Yu Gothic", sans-serif;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --breakpoint-*: initial;
+  --breakpoint-md: 600px;
+  --breakpoint-wide: 800px;
+  --breakpoint-lg: 1100px;
+
+  --animate-pop: pop 380ms var(--ease-out);
+  --animate-dip: dip 260ms var(--ease-out);
+  --animate-hit: hit 420ms var(--ease-out);
+  --animate-rise: rise 260ms var(--ease-out);
+  --animate-drop: drop 260ms var(--ease-out);
+  --animate-arrive: arrive 420ms var(--ease-out);
+
+  @keyframes pop {
+    35% {
+      transform: scale(1.32);
+    }
+    70% {
+      transform: scale(0.94);
+    }
+  }
+  @keyframes dip {
+    40% {
+      transform: scale(0.82);
+    }
+  }
+  @keyframes hit {
+    from {
+      background-color: var(--color-fg);
+      color: var(--color-bg);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(70%);
+    }
+  }
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(-70%);
+    }
+  }
+  @keyframes arrive {
+    30% {
+      transform: scale(1.12);
+    }
+    65% {
+      transform: scale(0.97);
+    }
+  }
+}
+
+:root {
+  color-scheme: dark;
+
+  --day-mon: #a9abd3;
+  --day-tue: #f07258;
+  --day-wed: #6fa3e8;
+  --day-thu: #8ccb8a;
+  --day-fri: #e6c35c;
+  --day-sat: #c9a27e;
+  --day-sun: #f5a04e;
+  --day-multi: #f2f2ef;
+  --day-tbd: #9a9a97;
+
+  --size-bar: 37px;
+  --size-cell: 44px;
+  --size-button: 48px;
+  --size-hit: 40px;
+  --size-panel-wide: 168px;
+  --size-panel-narrow: 48px;
+  --size-end-cell: 76px;
+  --size-content: 1440px;
+
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
+  --dur-emph: 420ms;
+}
+
+/* 「시스템」이고 OS가 밝을 때와 「밝게」를 직접 골랐을 때 같은 값을 쓴다. */
+@custom-variant theme-light {
+  @media (prefers-color-scheme: light) {
+    &:not([data-theme="dark"]) {
+      @slot;
+    }
+  }
+  &[data-theme="light"] {
+    @slot;
+  }
+}
+
+:root {
+  @variant theme-light {
+    color-scheme: light;
+    --color-bg: #f3f3f1;
+    --color-fg: #141518;
+    --color-fg-sub: #6c6f76;
+    --color-line: #c6c6c2;
+    --color-placeholder: #7a7c81;
+    --color-hover: #e6e6e3;
+    --color-line-hover: #84868a;
+    --color-fg-hover: #000000;
+    --day-mon: #5f628f;
+    --day-tue: #b53b27;
+    --day-wed: #2b66ae;
+    --day-thu: #367239;
+    --day-fri: #796f00;
+    --day-sat: #9a5f42;
+    --day-sun: #b15300;
+    --day-multi: #141518;
+    --day-tbd: #666662;
+  }
+}
+
+/* 칸은 초점 테두리를 안쪽에 그리고, 뒤집힌 칸에서도 보이도록 그 안에 바탕색 띠를 둔다. */
+@utility focus-cell {
+  &:focus-visible,
+  &:has(:focus-visible) {
+    outline: 2px solid var(--color-fg);
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 4px var(--color-bg);
+  }
+}
+
+/* 화면에 고정한 목차 패널을 가운데 내용 폭의 오른쪽 끝에 맞춘다. */
+@utility right-content {
+  right: max(0px, calc(50% - var(--size-content) / 2));
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 74px;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+
+  [lang="ja"] {
+    font-family: var(--font-ja);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-fg);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

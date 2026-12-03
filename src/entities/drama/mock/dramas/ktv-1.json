@@ -1,0 +1,28 @@
+{
+  "id": "ktv-1",
+  "broadcaster": "ktv",
+  "title": {
+    "ja": "月夜のクリーニング店",
+    "ko": "달밤의 세탁소"
+  },
+  "quarters": ["2027-1"],
+  "status": "upcoming",
+  "firstAirDate": "2027-01-11",
+  "slot": {
+    "days": ["mon"],
+    "time": "22:00"
+  },
+  "officialUrl": "https://example.com/ktv-1",
+  "cast": ["나카조 유이치", "아마노 시오리"],
+  "logline": "밤에만 여는 세탁소에 옷 대신 사연이 맡겨지고 주인은 얼룩을 지우는 동안 손님이 끝내 꺼내지 못한 말을 그 사람에게 대신 전해 줄 방법을 찾는다",
+  "ott": [
+    {
+      "service": "tving",
+      "url": "https://example.com/tving/ktv-1"
+    },
+    {
+      "service": "wavve",
+      "url": "https://example.com/wavve/ktv-1"
+    }
+  ]
+}

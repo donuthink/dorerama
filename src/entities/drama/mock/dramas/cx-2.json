@@ -1,0 +1,24 @@
+{
+  "id": "cx-2",
+  "broadcaster": "cx",
+  "title": {
+    "ja": "九時の恋愛相談",
+    "ko": "아홉 시의 연애 상담"
+  },
+  "quarters": ["2027-1"],
+  "status": "upcoming",
+  "firstAirDate": "2027-01-11",
+  "slot": {
+    "days": ["mon"],
+    "time": "21:00"
+  },
+  "officialUrl": "https://example.com/cx-2",
+  "cast": ["하야세 미오", "구로키 하루토", "소노다 린"],
+  "logline": "남의 연애는 잘 푸는 상담사가 첫사랑을 손님으로 다시 만난다",
+  "ott": [
+    {
+      "service": "netflix",
+      "url": "https://example.com/netflix/cx-2"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "tx-1",
+  "broadcaster": "tx",
+  "title": {
+    "ja": "夜間警備日誌",
+    "ko": "야간 경비 일지"
+  },
+  "quarters": ["2027-1"],
+  "status": "upcoming",
+  "firstAirDate": "2027-01-05",
+  "slot": {
+    "days": ["mon", "tue", "wed", "thu"],
+    "time": "25:00"
+  },
+  "officialUrl": "https://example.com/tx-1",
+  "cast": ["구로사와 이쓰키", "히나타 소라"],
+  "logline": "빈 오피스 빌딩을 지키는 경비원 둘이 층마다 남겨진 물건의 주인을 찾는다",
+  "ott": [
+    {
+      "service": "tving",
+      "url": "https://example.com/tving/tx-1"
+    }
+  ]
+}

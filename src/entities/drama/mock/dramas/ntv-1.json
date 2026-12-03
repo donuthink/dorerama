@@ -1,0 +1,24 @@
+{
+  "id": "ntv-1",
+  "broadcaster": "ntv",
+  "title": {
+    "ja": "三番目の停留所",
+    "ko": "세 번째 정류장"
+  },
+  "quarters": ["2026-4", "2027-1"],
+  "status": "airing",
+  "firstAirDate": "2026-10-13",
+  "slot": {
+    "days": ["tue"],
+    "time": "22:00"
+  },
+  "officialUrl": "https://example.com/ntv-1",
+  "cast": ["쓰루미 겐", "아사쿠라 히나"],
+  "logline": "버스 기사 셋이 한 노선을 나눠 달리며 서로의 하루를 잇는다",
+  "ott": [
+    {
+      "service": "netflix",
+      "url": "https://example.com/netflix/ntv-1"
+    }
+  ]
+}

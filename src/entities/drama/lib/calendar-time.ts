@@ -5,7 +5,7 @@ export function toCalendarTime(slot: Slot): Slot | null {
   const hour = Number(slot.time.slice(0, 2));
   if (hour < 24) return null;
 
-  const next = WEEKDAYS[(WEEKDAYS.indexOf(slot.day) + 1) % WEEKDAYS.length];
+  const days = slot.days.map((day) => WEEKDAYS[(WEEKDAYS.indexOf(day) + 1) % WEEKDAYS.length]);
   const time = `${String(hour - 24).padStart(2, "0")}${slot.time.slice(2)}`;
-  return { day: next, time };
+  return { days, time };
 }

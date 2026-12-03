@@ -24,7 +24,7 @@ const BROADCASTERS = [
 // 공식 편성표처럼 방송일은 05:00에 시작해 28:59에 끝난다(수요일 25:30 = 목요일 01:30).
 const BROADCAST_TIME = /^(0[5-9]|1\d|2[0-8]):[0-5]\d$/;
 
-const QUARTER = /^\d{4}-[1-4]$/;
+export const QUARTER = /^\d{4}-[1-4]$/;
 
 const DRAMA_ID = new RegExp(`^(${BROADCASTERS.join("|")})-[1-9]\\d*$`);
 
@@ -32,7 +32,15 @@ export const WEEKDAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"] as con
 
 const DRAMA_STATUSES = ["upcoming", "airing", "ended", "cancelled"] as const;
 
-const OTT_SERVICES = ["netflix", "disney", "tving", "wavve", "watcha", "coupang", "prime"] as const;
+export const OTT_SERVICES = [
+  "netflix",
+  "disney",
+  "tving",
+  "wavve",
+  "watcha",
+  "coupang",
+  "prime",
+] as const;
 
 const httpsUrl = z.url({ protocol: /^https$/ });
 
@@ -58,13 +66,24 @@ export const dramaSchema = z
     firstAirDate: z.iso.date().nullable(),
     slot: z
       .strictObject({
-        day: z.enum(WEEKDAYS),
+        days: z
+          .array(z.enum(WEEKDAYS))
+          .min(1)
+          .refine(
+            (days) =>
+              days.every(
+                (day, i) => i === 0 || WEEKDAYS.indexOf(days[i - 1]) + 1 === WEEKDAYS.indexOf(day),
+              ),
+            { message: "여러 요일은 월~목처럼 이어진 요일만 순서대로 쓴다" },
+          ),
         time: z.string().regex(BROADCAST_TIME),
       })
       .nullable(),
     officialUrl: httpsUrl.nullable(),
+    // 출연자 이름은 국내 시청자가 부르는 한국어 읽기로 쓴다(예: 야마다 하나코).
     cast: z.array(z.string().min(1)),
-    logline: z.string().min(1).nullable(),
+    // 소개는 띄어쓰기를 포함해 80자까지 쓴다. 카드에서 많아야 네 줄이 된다.
+    logline: z.string().min(1).max(80).nullable(),
     ott: ottSchema,
   })
   .refine((drama) => drama.id.startsWith(`${drama.broadcaster}-`), {
@@ -77,3 +96,5 @@ export type Drama = z.infer<typeof dramaSchema>;
 export type Weekday = (typeof WEEKDAYS)[number];
 
 export type Slot = NonNullable<Drama["slot"]>;
+
+export type OttService = (typeof OTT_SERVICES)[number];

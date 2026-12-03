@@ -43,3 +43,6 @@ next-env.d.ts
 
 # 작업 중에만 쓰는 임시 문서(체크리스트, 메모)
 .devdocs/
+
+# scripts/copy-fonts.mjs가 node_modules에서 복사하는 글꼴
+/public/fonts/

@@ -15,6 +15,11 @@ const eslintConfig = defineConfig([
       "simple-import-sort/exports": "error",
     },
   },
+  {
+    // 글꼴 CSS는 번들하지 않고 public/fonts에서 그대로 내려준다(scripts/copy-fonts.mjs).
+    files: ["src/_app/layout/root-layout.tsx"],
+    rules: { "@next/next/no-css-tags": "off" },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

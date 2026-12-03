@@ -9,7 +9,7 @@ export default defineConfig([
     rules: { "fsd/typo-in-layer-name": "off" },
   },
   {
-    // 아직 이 슬라이스를 쓰는 곳이 없어 insignificant-slice 규칙을 끈다. 쓰기 시작하면 이 예외를 지운다.
+    // drama 슬라이스를 가져다 쓰는 곳이 한 곳뿐이면 insignificant-slice 규칙이 걸린다. 두 곳 이상에서 쓰면 이 예외는 필요 없다.
     files: ["./src/entities/drama/**"],
     rules: { "fsd/insignificant-slice": "off" },
   },

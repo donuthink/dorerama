@@ -5,6 +5,7 @@ on:
     branches: [develop, main]
   repository_dispatch:
     types: [data-updated]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,6 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         # 데이터가 바뀌면 본 사이트와 미리보기를 모두 다시 배포한다.
+        # 수동 실행은 main이면 본 사이트, 그 밖의 브랜치는 develop을 미리보기에 배포한다.
         target: ${{ github.event_name == 'repository_dispatch' && fromJSON('[{"ref":"main","env":"production"},{"ref":"develop","env":"preview"}]') || github.ref_name == 'main' && fromJSON('[{"ref":"main","env":"production"}]') || fromJSON('[{"ref":"develop","env":"preview"}]') }}
     concurrency:
       group: deploy-${{ matrix.target.env }}

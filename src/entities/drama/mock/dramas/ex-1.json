@@ -1,0 +1,13 @@
+{
+  "id": "ex-1",
+  "broadcaster": "ex",
+  "title": { "ja": "中止になった架空ドラマ", "ko": null },
+  "quarters": ["2027-1"],
+  "status": "cancelled",
+  "firstAirDate": null,
+  "slot": null,
+  "officialUrl": null,
+  "cast": ["스즈키 지로"],
+  "logline": null,
+  "ott": null
+}

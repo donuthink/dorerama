@@ -1,0 +1,9 @@
+# Next.js가 만든 아이콘과 공유 이미지는 확장자가 없어서 타입을 직접 정한다.
+/icon
+  Content-Type: image/png
+/apple-icon
+  Content-Type: image/png
+/opengraph-image
+  Content-Type: image/png
+https://preview.dorerama.donuthink.com/*
+  X-Robots-Tag: noindex

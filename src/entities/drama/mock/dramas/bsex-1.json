@@ -1,0 +1,19 @@
+{
+  "id": "bsex-1",
+  "broadcaster": "bsex",
+  "title": {
+    "ja": "昼下がりの架空劇場",
+    "ko": null
+  },
+  "quarters": ["2027-1"],
+  "status": "upcoming",
+  "firstAirDate": "2027-01-06",
+  "slot": {
+    "days": ["mon", "tue", "wed", "thu", "fri"],
+    "time": "12:00"
+  },
+  "officialUrl": null,
+  "cast": ["가쿠 이치로"],
+  "logline": null,
+  "ott": null
+}

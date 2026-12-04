@@ -1,0 +1,17 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: fix
+      group:
+        piped: true
+        jobs:
+          - name: eslint
+            glob: "*.{js,mjs,ts,tsx}"
+            run: npx eslint --fix {staged_files}
+            stage_fixed: true
+          - name: prettier
+            run: npx prettier --write --ignore-unknown {staged_files}
+            stage_fixed: true
+    - name: steiger
+      glob: "src/**"
+      run: npm run lint:fsd

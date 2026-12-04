@@ -1,0 +1,24 @@
+{
+  "id": "nhk-1",
+  "broadcaster": "nhk",
+  "title": {
+    "ja": "路地裏写真館",
+    "ko": "골목 사진관"
+  },
+  "quarters": ["2027-1"],
+  "status": "upcoming",
+  "firstAirDate": "2027-01-04",
+  "slot": {
+    "days": ["mon", "tue", "wed", "thu"],
+    "time": "22:45"
+  },
+  "officialUrl": "https://example.com/nhk-1",
+  "cast": ["야마다 하나코", "도모나가 레이지", "기리타니 하루카"],
+  "logline": "필름을 맡기러 온 손님마다 찍고 싶었던 한 장면을 털어놓는다",
+  "ott": [
+    {
+      "service": "wavve",
+      "url": "https://example.com/wavve/nhk-1"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "wowow-1",
+  "broadcaster": "wowow",
+  "title": {
+    "ja": "冬の庭",
+    "ko": "겨울 정원"
+  },
+  "quarters": ["2027-1"],
+  "status": "upcoming",
+  "firstAirDate": null,
+  "slot": null,
+  "officialUrl": "https://example.com/wowow-1",
+  "cast": ["하즈키 마이", "이부키 쇼"],
+  "logline": "돌아가신 할머니의 정원을 두고 세 자매가 한겨울을 보낸다",
+  "ott": null
+}

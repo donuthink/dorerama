@@ -1,0 +1,63 @@
+name: Deploy
+
+on:
+  push:
+    branches: [develop, main]
+  repository_dispatch:
+    types: [data-updated]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 데이터가 바뀌면 본 사이트와 미리보기를 모두 다시 배포한다.
+        # 수동 실행은 main이면 본 사이트, 그 밖의 브랜치는 develop을 미리보기에 배포한다.
+        target: ${{ github.event_name == 'repository_dispatch' && fromJSON('[{"ref":"main","env":"production"},{"ref":"develop","env":"preview"}]') || github.ref_name == 'main' && fromJSON('[{"ref":"main","env":"production"}]') || fromJSON('[{"ref":"develop","env":"preview"}]') }}
+    concurrency:
+      group: deploy-${{ matrix.target.env }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.target.ref }}
+          persist-credentials: false
+      - id: code
+        run: |
+          if [ -f package.json ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::${{ matrix.target.ref }}에 사이트 코드가 없어 건너뜀"
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.code.outputs.present == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: donuthink/dorerama-data
+          ref: published
+          token: ${{ secrets.DORERAMA_DATA_TOKEN }}
+          path: dorerama-data
+          persist-credentials: false
+      - if: steps.code.outputs.present == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - if: steps.code.outputs.present == 'true'
+        run: npm ci
+      - if: steps.code.outputs.present == 'true'
+        run: npm run build
+        env:
+          DORERAMA_DATA_DIR: dorerama-data
+      - if: steps.code.outputs.present == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4.170.0"
+          command: deploy${{ matrix.target.env == 'preview' && ' --env preview' || '' }}

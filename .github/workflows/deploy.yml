@@ -27,22 +27,35 @@ jobs:
         with:
           ref: ${{ matrix.target.ref }}
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - id: code
+        run: |
+          if [ -f package.json ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::${{ matrix.target.ref }}에 사이트 코드가 없어 건너뜀"
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.code.outputs.present == 'true'
+        uses: actions/checkout@v4
         with:
           repository: donuthink/dorerama-data
-          ref: main
+          ref: published
           token: ${{ secrets.DORERAMA_DATA_TOKEN }}
           path: dorerama-data
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - if: steps.code.outputs.present == 'true'
+        uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
-      - run: npm ci
-      - run: npm run build
+      - if: steps.code.outputs.present == 'true'
+        run: npm ci
+      - if: steps.code.outputs.present == 'true'
+        run: npm run build
         env:
           DORERAMA_DATA_DIR: dorerama-data
-      - uses: cloudflare/wrangler-action@v4
+      - if: steps.code.outputs.present == 'true'
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

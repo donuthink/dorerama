@@ -29,6 +29,7 @@
 - 커밋은 `kocommit:commit` 스킬로 한다. 쪼갤 수 있으면 쪼갠다.
 - PR은 사용자가 허락하면 `develop`으로 올린다. 본문은 `devdocs:write` 스킬로 [PR 템플릿](.github/PULL_REQUEST_TEMPLATE.md)에 맞춰 쓴다.
 - 머지는 사람이 한다. `develop`에서 `main`으로 가는 PR은 사용자가 요청할 때만 만든다.
+- `develop`에서 `main`으로 가는 PR 제목은 `<type>: <사용자에게 보이는 주요 변경> 반영`으로 쓴다(예: `feat: 플래너 이미지 내보내기 반영`). type은 담긴 PR 가운데 가장 큰 변경을 따르고(`feat`, `fix`, `chore` 순), 나머지 변경과 PR 번호는 본문에 적는다. `main`에는 merge commit으로 머지한다.
 
 ## 리뷰
 

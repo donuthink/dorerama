@@ -2,6 +2,8 @@
 
 분기별 일본 드라마를 한곳에서 모아 보는 사이트입니다.
 
+![dorerama 첫 화면](.github/assets/first-screen.png)
+
 - 사이트: https://dorerama.donuthink.com
 - 위키: https://github.com/donuthink/dorerama/wiki (결정 기록과 작업 기록)
 

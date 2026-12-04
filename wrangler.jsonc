@@ -1,0 +1,14 @@
+{
+  "name": "dorerama",
+  "compatibility_date": "2026-12-04",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+  },
+  "routes": [{ "pattern": "dorerama.donuthink.com", "custom_domain": true }],
+  "env": {
+    "preview": {
+      "routes": [{ "pattern": "preview.dorerama.donuthink.com", "custom_domain": true }],
+    },
+  },
+}

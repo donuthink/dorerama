@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# dorama
+# dorerama
 
 분기마다 새로 나오는 일본 드라마를 한곳에서 모아 보는 사이트. 서비스 이름은 `dorerama`(소문자, 한글 표기 없음)이고 주소는 `dorerama.donuthink.com`이다.
 
@@ -15,9 +15,9 @@
 
 ## 데이터
 
-- 작품 데이터는 비공개 레포 `donuthink/dorama-data`에 있다. 로컬에서는 `../dorama-data`에 클론한다. 이 레포에 데이터 파일을 넣지 않는다.
+- 작품 데이터는 비공개 레포 `donuthink/dorerama-data`에 있다. 로컬에서는 `../dorama-data`에 클론한다. 이 레포에 데이터 파일을 넣지 않는다.
 - 데이터 형식은 이 레포의 스키마(`src/entities/drama/model/schema.ts`)가 기준이다. 심야 시각은 공식 편성표처럼 `25:30`으로 쓰고, 미정 값은 필드를 빼지 않고 `null`로 둔다.
-- 빌드는 `DORAMA_DATA_DIR`(없으면 `src/entities/drama/mock`)의 `site.json`과 `dramas/*.json`을 읽는다.
+- 빌드는 `DORERAMA_DATA_DIR`의 `site.json`과 `dramas/*.json`을 읽는다. 개발 모드(`npm run dev`)에서는 없으면 `src/entities/drama/mock`을 읽고, `npm run build`는 없으면 실패한다. 가짜 데이터로 빌드할 때는 `npm run build:mock`을 쓴다.
 - `src/entities/drama/mock/`에는 실제 작품이 아닌 가짜 데이터만 둔다.
 - 작품 ID(`tbs-12`처럼 방송국 약자와 일련번호)는 바꾸지 않고, 지운 ID를 다른 작품에 다시 쓰지 않는다.
 - 수집 스크립트는 데이터 레포에 있다.
@@ -38,7 +38,7 @@ PR을 올리기 전에 아래 순서로 검토한다. `docs/` 브랜치는 건�
 2. 사용자가 고른 것을 고친다.
 3. `comment-reviewer` 에이전트를 부르고 결과를 보여 준다.
 
-PR을 올리기 전에 `npm run lint`, `npm run lint:fsd`, `npm run format:check`, `npm run typecheck`, `npm test`, `npm run build`를 돌린다. 돌린 확인 명령과 결과를 말한다. 돌리지 않은 것은 돌리지 않았다고 말한다.
+PR을 올리기 전에 `npm run lint`, `npm run lint:fsd`, `npm run format:check`, `npm run typecheck`, `npm test`, `npm run build:mock`을 돌린다. 돌린 확인 명령과 결과를 말한다. 돌리지 않은 것은 돌리지 않았다고 말한다.
 
 ## superpowers
 

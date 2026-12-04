@@ -8,7 +8,7 @@
 
 | 저장소 | 커밋 | 내용 |
 |---|---|---|
-| dorama | [abc1234](https://github.com/donuthink/dorama/commit/abc1234) | |
+| dorerama | [abc1234](https://github.com/donuthink/dorerama/commit/abc1234) | |
 
 ## 결정
 

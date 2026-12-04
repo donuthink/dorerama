@@ -1,5 +1,5 @@
 {
-  "name": "dorama",
+  "name": "dorerama",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -7,6 +7,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/copy-fonts.mjs",
     "build": "next build",
+    "build:mock": "DORERAMA_DATA_DIR=src/entities/drama/mock npm run build",
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
